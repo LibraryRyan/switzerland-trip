@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>瑞士 11 天行程完整手冊</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: -apple-system, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+    background: #0f1419; color: #e8e6e0; line-height: 1.65;
+  }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 0 0 60px; }
+  header {
+    background: linear-gradient(160deg, #c0392b, #7d2018);
+    padding: 28px 20px 24px;
+    border-bottom: 3px solid #f0a500;
+  }
+  header h1 { font-size: 22px; font-weight: 700; }
+  header p { font-size: 13px; opacity: 0.9; margin-top: 6px; }
+
+  section { padding: 24px 16px 0; }
+  .sec-title {
+    font-size: 17px; font-weight: 700; color: #f0a500;
+    margin-bottom: 14px; padding-left: 10px;
+    border-left: 3px solid #f0a500;
+  }
+
+  /* ====== Quick info cards ====== */
+  .quick-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
+  .quick-card {
+    background: #1a1f28; border: 0.5px solid #2a313d;
+    border-radius: 10px; padding: 12px 14px;
+  }
+  .quick-card .lbl { font-size: 11px; color: #8a96a8; margin-bottom: 4px; }
+  .quick-card .val { font-size: 14px; font-weight: 600; color: #f0a500; }
+  .quick-card .sub { font-size: 11px; color: #a8a6a0; margin-top: 2px; }
+
+  /* ====== Hotel list ====== */
+  .hotels { display: grid; gap: 6px; }
+  .hotel {
+    background: #1a1f28; border: 0.5px solid #2a313d;
+    border-radius: 8px; padding: 10px 14px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .hotel-city { font-size: 13px; font-weight: 700; color: #f0a500; min-width: 88px; }
+  .hotel-name { font-size: 13px; flex: 1; }
+  .hotel-nights { font-size: 11px; color: #8a96a8; }
+
+  /* ====== Weather decision box ====== */
+  .weather-box {
+    background: linear-gradient(135deg, #1a3a4a, #14202a);
+    border: 0.5px solid #2a4858;
+    border-radius: 10px; padding: 14px 16px;
+    font-size: 13px;
+  }
+  .weather-box .title { font-weight: 700; color: #6bc7e0; margin-bottom: 8px; font-size: 14px; }
+  .weather-box .rule { padding: 4px 0; }
+  .weather-box .yes { color: #5dd39e; }
+  .weather-box .no { color: #f08585; }
+  .weather-box .warn { color: #f0a500; }
+
+  /* ====== Map ====== */
+  .day-picker input[type="radio"] {
+    position: absolute; opacity: 0; pointer-events: none;
+  }
+  .day-picker .btns {
+    display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px;
+  }
+  .day-picker label {
+    cursor: pointer;
+    display: inline-block;
+    border: 0.5px solid #3a4250;
+    background: #1a1f28; color: #e8e6e0;
+    padding: 7px 13px; border-radius: 8px;
+    font-size: 13px;
+    user-select: none; -webkit-user-select: none;
+  }
+  #r-all:checked ~ .btns label[for="r-all"],
+  #r-2:checked ~ .btns label[for="r-2"],
+  #r-3:checked ~ .btns label[for="r-3"],
+  #r-4:checked ~ .btns label[for="r-4"],
+  #r-5:checked ~ .btns label[for="r-5"],
+  #r-6:checked ~ .btns label[for="r-6"],
+  #r-7:checked ~ .btns label[for="r-7"],
+  #r-8:checked ~ .btns label[for="r-8"],
+  #r-9:checked ~ .btns label[for="r-9"],
+  #r-10:checked ~ .btns label[for="r-10"],
+  #r-11:checked ~ .btns label[for="r-11"] {
+    background: #c0392b; border-color: #c0392b; color: #fff;
+  }
+
+  .map-wrap {
+    background: #182030; border: 0.5px solid #2a313d;
+    border-radius: 12px; padding: 8px; overflow: hidden;
+  }
+  #map { width: 100%; height: auto; display: block; }
+
+  .day-view { display: none; }
+  #r-all:checked ~ .map-wrap .day-view[data-show="all"],
+  #r-2:checked ~ .map-wrap .day-view[data-show="2"],
+  #r-3:checked ~ .map-wrap .day-view[data-show="3"],
+  #r-4:checked ~ .map-wrap .day-view[data-show="4"],
+  #r-5:checked ~ .map-wrap .day-view[data-show="5"],
+  #r-6:checked ~ .map-wrap .day-view[data-show="6"],
+  #r-7:checked ~ .map-wrap .day-view[data-show="7"],
+  #r-8:checked ~ .map-wrap .day-view[data-show="8"],
+  #r-9:checked ~ .map-wrap .day-view[data-show="9"],
+  #r-10:checked ~ .map-wrap .day-view[data-show="10"],
+  #r-11:checked ~ .map-wrap .day-view[data-show="11"] {
+    display: block;
+  }
+
+  .day-detail { display: none;
+    margin-top: 14px;
+    background: #1a1f28; border: 0.5px solid #2a313d;
+    border-radius: 12px; padding: 16px 18px;
+  }
+  #r-all:checked ~ .day-detail[data-show="all"],
+  #r-2:checked ~ .day-detail[data-show="2"],
+  #r-3:checked ~ .day-detail[data-show="3"],
+  #r-4:checked ~ .day-detail[data-show="4"],
+  #r-5:checked ~ .day-detail[data-show="5"],
+  #r-6:checked ~ .day-detail[data-show="6"],
+  #r-7:checked ~ .day-detail[data-show="7"],
+  #r-8:checked ~ .day-detail[data-show="8"],
+  #r-9:checked ~ .day-detail[data-show="9"],
+  #r-10:checked ~ .day-detail[data-show="10"],
+  #r-11:checked ~ .day-detail[data-show="11"] {
+    display: block;
+  }
+
+  .day-detail h3 {
+    font-size: 16px; color: #f0a500; margin-bottom: 4px;
+  }
+  .day-detail .stay {
+    font-size: 12px; color: #8a96a8; margin-bottom: 14px;
+  }
+  .day-detail h4 {
+    font-size: 13px; color: #6bc7e0; margin: 14px 0 6px;
+    font-weight: 600;
+  }
+  .day-detail ul { list-style: none; padding: 0; }
+  .day-detail li {
+    font-size: 13px; color: #d8d6d0; padding: 5px 0 5px 16px;
+    position: relative; line-height: 1.55;
+  }
+  .day-detail li::before {
+    content: "•"; position: absolute; left: 4px; color: #4a5568;
+  }
+  .day-detail .transport {
+    background: #14202a; border-left: 3px solid #4285F4;
+    padding: 10px 12px; margin: 6px 0; border-radius: 0 6px 6px 0;
+    font-size: 12px;
+  }
+  .day-detail .transport .route {
+    font-weight: 600; color: #6bc7e0; margin-bottom: 4px;
+  }
+  .day-detail .transport .time { color: #d8d6d0; margin-bottom: 2px; }
+  .day-detail .transport .price { color: #5dd39e; font-size: 11px; }
+  .day-detail .transport a {
+    display: inline-block; margin-top: 6px;
+    color: #4285F4; font-size: 11px; text-decoration: none;
+    padding: 3px 8px; background: rgba(66,133,244,0.1);
+    border-radius: 4px;
+  }
+  .day-detail .timeline-item {
+    font-size: 12px; color: #b8b6b0; padding: 3px 0;
+  }
+  .day-detail .timeline-item .t {
+    color: #f0a500; font-family: "Courier New", monospace;
+    font-weight: 600; margin-right: 8px;
+  }
+  .day-detail .weather-plan {
+    background: #1a2838; border-left: 3px solid #6bc7e0;
+    padding: 8px 12px; margin-top: 8px; border-radius: 0 6px 6px 0;
+    font-size: 12px; color: #b8b6b0;
+  }
+  .day-detail .weather-plan .w-label {
+    color: #6bc7e0; font-weight: 600;
+  }
+
+  /* ====== Cost summary ====== */
+  .cost-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 9px 12px;
+    border-bottom: 0.5px solid #2a313d;
+    font-size: 13px;
+  }
+  .cost-row:last-child { border-bottom: 0; }
+  .cost-row .item { color: #d8d6d0; }
+  .cost-row .price { color: #f0a500; font-weight: 700; }
+  .cost-row.free .price { color: #5dd39e; }
+  .cost-row.discount .price { color: #f0a500; }
+  .cost-row.self .price { color: #f08585; }
+  .cost-total {
+    background: linear-gradient(135deg, #c0392b, #7d2018);
+    padding: 14px 16px; border-radius: 10px;
+    margin-top: 12px;
+    display: flex; justify-content: space-between; align-items: baseline;
+  }
+  .cost-total .lbl { font-size: 14px; font-weight: 600; }
+  .cost-total .val { font-size: 22px; font-weight: 700; }
+  .cost-list {
+    background: #1a1f28; border: 0.5px solid #2a313d;
+    border-radius: 10px; padding: 4px 0;
+  }
+
+  /* ====== Maps link list ====== */
+  .day-group { margin-bottom: 18px; }
+  .day-label { font-size: 13px; font-weight: 700; color: #f0a500; margin-bottom: 8px; }
+  .maplink {
+    display: flex; align-items: center; gap: 10px;
+    background: #1a1f28; border: 0.5px solid #2a313d;
+    border-radius: 9px; padding: 12px 14px; margin-bottom: 7px;
+    text-decoration: none; color: #e8e6e0;
+  }
+  .maplink:active { background: #232a35; }
+  .maplink .ico {
+    width: 34px; height: 34px; flex-shrink: 0;
+    background: #4285F4; border-radius: 7px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 17px;
+  }
+  .maplink .txt { flex: 1; }
+  .maplink .txt .t1 { font-size: 14px; font-weight: 600; }
+  .maplink .txt .t2 { font-size: 11px; color: #8a96a8; margin-top: 1px; }
+  .maplink .arr { color: #4285F4; font-size: 18px; }
+
+  footer {
+    text-align: center; font-size: 11px; color: #6a6a66;
+    padding: 24px 16px 0; line-height: 1.7;
+  }
+
+  .country-border { fill: #243040; stroke: #3a4858; stroke-width: 1; }
+  .lake { fill: #1a2838; stroke: #2a3848; stroke-width: 0.5; }
+  .stn-label { font-size: 11px; fill: #d8d6d0; font-family: -apple-system, "PingFang TC", sans-serif; }
+  .leg-line { stroke-linecap: round; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>🇨🇭 瑞士 11 天完整行程手冊</h1>
+  <p>7/8–7/19 ｜ STP 一等艙 15 天 ｜ 蘇黎世 → 琉森 → Interlaken → Zermatt → 伯恩 → 蘇黎世</p>
+</header>
+
+<!-- ===== 旅行快覽 ===== -->
+<section>
+  <div class="sec-title">📊 旅行快覽</div>
+  <div class="quick-grid">
+    <div class="quick-card">
+      <div class="lbl">總天數</div>
+      <div class="val">11 天</div>
+      <div class="sub">7/8 出發 ｜ 7/18 返台</div>
+    </div>
+    <div class="quick-card">
+      <div class="lbl">主要城市</div>
+      <div class="val">5 城</div>
+      <div class="sub">蘇黎世/琉森/Interlaken/Zermatt/伯恩</div>
+    </div>
+    <div class="quick-card">
+      <div class="lbl">交通票</div>
+      <div class="val">STP 一等艙</div>
+      <div class="sub">15 天 CHF 779</div>
+    </div>
+    <div class="quick-card">
+      <div class="lbl">總預算</div>
+      <div class="val">~CHF 1,035</div>
+      <div class="sub">交通＋景點，約 NT$41,420</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 住宿 ===== -->
+<section>
+  <div class="sec-title">🏨 住宿總表</div>
+  <div class="hotels">
+    <div class="hotel"><div class="hotel-city">琉森</div><div class="hotel-name">Hotel Baslertor</div><div class="hotel-nights">2 晚</div></div>
+    <div class="hotel"><div class="hotel-city">Interlaken</div><div class="hotel-name">Interlaken Youth Hostel</div><div class="hotel-nights">2 晚</div></div>
+    <div class="hotel"><div class="hotel-city">Zermatt</div><div class="hotel-name">Chalet Antoine Serviced Apartments</div><div class="hotel-nights">2 晚</div></div>
+    <div class="hotel"><div class="hotel-city">伯恩</div><div class="hotel-name">Hotel City am Bahnhof</div><div class="hotel-nights">1 晚</div></div>
+    <div class="hotel"><div class="hotel-city">蘇黎世</div><div class="hotel-name">Central Plaza</div><div class="hotel-nights">2 晚</div></div>
+  </div>
+</section>
+
+<!-- ===== 天氣決策 ===== -->
+<section>
+  <div class="sec-title">🌦️ 每天早上的天氣決策規則</div>
+  <div class="weather-box">
+    <div class="title">⛰️ 要不要上山（Rigi / First / Zermatt）？</div>
+    <div class="rule yes">✅ 看得到山稜/山體 → 照上山</div>
+    <div class="rule no">❌ 整片白牆/雲封山 → 改低海拔/城市/湖船</div>
+    <div class="rule warn">⚠️ 風大/雷雨：高山纜車可能停駛，安全優先</div>
+  </div>
+</section>
+
+<!-- ===== 互動地圖 + 每日詳情 ===== -->
+<section class="day-picker">
+  <div class="sec-title">📍 互動地圖 + 每日詳情</div>
+
+  <input type="radio" name="day" id="r-all" checked>
+  <input type="radio" name="day" id="r-2">
+  <input type="radio" name="day" id="r-3">
+  <input type="radio" name="day" id="r-4">
+  <input type="radio" name="day" id="r-5">
+  <input type="radio" name="day" id="r-6">
+  <input type="radio" name="day" id="r-7">
+  <input type="radio" name="day" id="r-8">
+  <input type="radio" name="day" id="r-9">
+  <input type="radio" name="day" id="r-10">
+  <input type="radio" name="day" id="r-11">
+
+  <div class="btns">
+    <label for="r-all">全程</label>
+    <label for="r-2">D2</label>
+    <label for="r-3">D3</label>
+    <label for="r-4">D4</label>
+    <label for="r-5">D5</label>
+    <label for="r-6">D6</label>
+    <label for="r-7">D7</label>
+    <label for="r-8">D8</label>
+    <label for="r-9">D9</label>
+    <label for="r-10">D10</label>
+    <label for="r-11">D11</label>
+  </div>
+
+  <div class="map-wrap">
+    <svg id="map" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+      <path class="country-border" d="M 50,200 L 90,160 L 140,140 L 200,130 L 260,120 L 330,95 L 400,85 L 460,90 L 520,100 L 580,95 L 640,85 L 700,90 L 740,110 L 760,150 L 745,200 L 720,240 L 685,275 L 660,320 L 640,365 L 590,400 L 530,430 L 470,460 L 410,490 L 350,510 L 290,520 L 230,530 L 170,535 L 120,510 L 85,470 L 70,420 L 55,370 L 45,310 L 40,260 Z"/>
+      <ellipse class="lake" cx="80" cy="365" rx="55" ry="14" transform="rotate(-15 80 365)"/>
+      <ellipse class="lake" cx="380" cy="210" rx="38" ry="11" transform="rotate(15 380 210)"/>
+      <ellipse class="lake" cx="460" cy="125" rx="38" ry="10" transform="rotate(-25 460 125)"/>
+      <ellipse class="lake" cx="195" cy="305" rx="34" ry="9"/>
+      <ellipse class="lake" cx="248" cy="295" rx="22" ry="8"/>
+      <ellipse class="lake" cx="610" cy="80" rx="60" ry="11" transform="rotate(-15 610 80)"/>
+
+      <g class="day-view" data-show="all">
+        <line class="leg-line" x1="412" y1="104" x2="343" y2="199" stroke="#378ADD" stroke-width="2.5" stroke-opacity="0.85"/>
+        <line class="leg-line" x1="343" y1="199" x2="395" y2="211" stroke="#1D9E75" stroke-width="2.5" stroke-opacity="0.85"/>
+        <line class="leg-line" x1="395" y1="211" x2="396" y2="197" stroke="#1D9E75" stroke-width="2.5" stroke-opacity="0.85"/>
+        <line class="leg-line" x1="343" y1="199" x2="211" y2="303" stroke="#BA7517" stroke-width="2.5" stroke-opacity="0.85"/>
+        <line class="leg-line" x1="211" y1="303" x2="262" y2="322" stroke="#BA7517" stroke-width="2.5" stroke-opacity="0.85"/>
+        <line class="leg-line" x1="211" y1="303" x2="223" y2="331" stroke="#534AB7" stroke-width="2.5" stroke-opacity="0.85"/>
+        <line class="leg-line" x1="223" y1="331" x2="175" y2="496" stroke="#534AB7" stroke-width="2.5" stroke-opacity="0.85"/>
+        <line class="leg-line" x1="175" y1="496" x2="185" y2="507" stroke="#D4537E" stroke-width="2.5" stroke-opacity="0.85"/>
+        <line class="leg-line" x1="175" y1="496" x2="169" y2="520" stroke="#D4537E" stroke-width="2.5" stroke-opacity="0.85"/>
+        <line class="leg-line" x1="175" y1="496" x2="82" y2="228" stroke="#185FA5" stroke-width="2.5" stroke-opacity="0.85"/>
+        <line class="leg-line" x1="82" y1="228" x2="412" y2="104" stroke="#185FA5" stroke-width="2.5" stroke-opacity="0.85"/>
+        <line class="leg-line" x1="412" y1="104" x2="661" y2="91" stroke="#0F6E56" stroke-width="2.5" stroke-opacity="0.85"/>
+        <line class="leg-line" x1="412" y1="104" x2="419" y2="83" stroke="#0F6E56" stroke-width="2.5" stroke-opacity="0.85"/>
+        <circle cx="412" cy="104" r="6" fill="#c0392b" stroke="#fff" stroke-width="2"/><text class="stn-label" x="422" y="108">蘇黎世</text>
+        <circle cx="343" cy="199" r="6" fill="#c0392b" stroke="#fff" stroke-width="2"/><text class="stn-label" x="353" y="203">琉森</text>
+        <circle cx="395" cy="211" r="5" fill="#c0392b" stroke="#fff" stroke-width="2"/><text class="stn-label" x="405" y="223">Vitznau</text>
+        <circle cx="396" cy="197" r="5" fill="#c0392b" stroke="#fff" stroke-width="2"/><text class="stn-label" x="406" y="195">Rigi</text>
+        <circle cx="211" cy="303" r="6" fill="#c0392b" stroke="#fff" stroke-width="2"/><text class="stn-label" x="221" y="307">Interlaken</text>
+        <circle cx="158" cy="345" r="4" fill="#c0392b" stroke="#fff" stroke-width="2"/><text class="stn-label" x="148" y="341" text-anchor="end">Blausee</text>
+        <circle cx="262" cy="322" r="4" fill="#c0392b" stroke="#fff" stroke-width="2"/><text class="stn-label" x="272" y="332">Grindelwald</text>
+        <circle cx="223" cy="331" r="4" fill="#c0392b" stroke="#fff" stroke-width="2"/><text class="stn-label" x="223" y="343">Lauterbrunnen</text>
+        <circle cx="175" cy="496" r="6" fill="#c0392b" stroke="#fff" stroke-width="2"/><text class="stn-label" x="185" y="500">策馬特</text>
+        <circle cx="82" cy="228" r="6" fill="#c0392b" stroke="#fff" stroke-width="2"/><text class="stn-label" x="92" y="232">伯恩</text>
+        <circle cx="661" cy="91" r="6" fill="#c0392b" stroke="#fff" stroke-width="2"/><text class="stn-label" x="651" y="95" text-anchor="end">聖加倫</text>
+        <circle cx="419" cy="83" r="5" fill="#c0392b" stroke="#fff" stroke-width="2"/><text class="stn-label" x="429" y="80">機場 ✈</text>
+      </g>
+
+      <g class="day-view" data-show="2">
+        <line class="leg-line" x1="412" y1="104" x2="343" y2="199" stroke="#378ADD" stroke-width="4" stroke-opacity="0.9"/>
+        <circle cx="412" cy="104" r="7" fill="#378ADD" stroke="#fff" stroke-width="2"/><text class="stn-label" x="422" y="108" style="font-size:13px;font-weight:700">蘇黎世</text>
+        <circle cx="343" cy="199" r="7" fill="#378ADD" stroke="#fff" stroke-width="2"/><text class="stn-label" x="353" y="203" style="font-size:13px;font-weight:700">琉森</text>
+      </g>
+
+      <g class="day-view" data-show="3">
+        <line class="leg-line" x1="343" y1="199" x2="395" y2="211" stroke="#1D9E75" stroke-width="4" stroke-opacity="0.9"/>
+        <line class="leg-line" x1="395" y1="211" x2="396" y2="197" stroke="#1D9E75" stroke-width="4" stroke-opacity="0.9"/>
+        <circle cx="343" cy="199" r="7" fill="#1D9E75" stroke="#fff" stroke-width="2"/><text class="stn-label" x="353" y="203" style="font-size:13px;font-weight:700">琉森</text>
+        <circle cx="395" cy="211" r="6" fill="#1D9E75" stroke="#fff" stroke-width="2"/><text class="stn-label" x="405" y="223">Vitznau</text>
+        <circle cx="396" cy="197" r="7" fill="#1D9E75" stroke="#fff" stroke-width="2"/><text class="stn-label" x="406" y="195" style="font-size:13px;font-weight:700">Rigi Kulm</text>
+      </g>
+
+      <g class="day-view" data-show="4">
+        <line class="leg-line" x1="343" y1="199" x2="211" y2="303" stroke="#BA7517" stroke-width="4" stroke-opacity="0.9"/>
+        <line class="leg-line" x1="211" y1="303" x2="158" y2="345" stroke="#BA7517" stroke-width="4" stroke-opacity="0.9" stroke-dasharray="6 4"/>
+        <line class="leg-line" x1="211" y1="303" x2="207" y2="289" stroke="#BA7517" stroke-width="4" stroke-opacity="0.9" stroke-dasharray="6 4"/>
+        <circle cx="343" cy="199" r="7" fill="#BA7517" stroke="#fff" stroke-width="2"/><text class="stn-label" x="353" y="203" style="font-size:13px;font-weight:700">琉森</text>
+        <circle cx="211" cy="303" r="7" fill="#BA7517" stroke="#fff" stroke-width="2"/><text class="stn-label" x="221" y="307" style="font-size:13px;font-weight:700">Interlaken</text>
+        <circle cx="158" cy="345" r="6" fill="#BA7517" stroke="#fff" stroke-width="2"/><text class="stn-label" x="148" y="341" text-anchor="end" style="font-size:13px;font-weight:700">Blausee</text>
+        <circle cx="207" cy="289" r="6" fill="#BA7517" stroke="#fff" stroke-width="2"/><text class="stn-label" x="197" y="287" text-anchor="end" style="font-size:13px;font-weight:700">Harder Kulm</text>
+      </g>
+
+      <g class="day-view" data-show="5">
+        <line class="leg-line" x1="211" y1="303" x2="262" y2="322" stroke="#BA7517" stroke-width="4" stroke-opacity="0.9"/>
+        <line class="leg-line" x1="262" y1="322" x2="267" y2="312" stroke="#BA7517" stroke-width="4" stroke-opacity="0.9"/>
+        <line class="leg-line" x1="211" y1="303" x2="233" y2="308" stroke="#BA7517" stroke-width="4" stroke-opacity="0.9" stroke-dasharray="6 4"/>
+        <circle cx="211" cy="303" r="7" fill="#BA7517" stroke="#fff" stroke-width="2"/><text class="stn-label" x="221" y="307" style="font-size:13px;font-weight:700">Interlaken</text>
+        <circle cx="262" cy="322" r="7" fill="#BA7517" stroke="#fff" stroke-width="2"/><text class="stn-label" x="272" y="334" style="font-size:13px;font-weight:700">Grindelwald</text>
+        <circle cx="267" cy="312" r="7" fill="#BA7517" stroke="#fff" stroke-width="2"/><text class="stn-label" x="277" y="310" style="font-size:13px;font-weight:700">First</text>
+        <circle cx="233" cy="308" r="6" fill="#BA7517" stroke="#fff" stroke-width="2"/><text class="stn-label" x="223" y="306" text-anchor="end" style="font-size:13px;font-weight:700">Iseltwald</text>
+      </g>
+
+      <g class="day-view" data-show="6">
+        <line class="leg-line" x1="211" y1="303" x2="223" y2="331" stroke="#534AB7" stroke-width="4" stroke-opacity="0.9"/>
+        <line class="leg-line" x1="223" y1="331" x2="175" y2="496" stroke="#534AB7" stroke-width="4" stroke-opacity="0.9"/>
+        <circle cx="211" cy="303" r="7" fill="#534AB7" stroke="#fff" stroke-width="2"/><text class="stn-label" x="221" y="307" style="font-size:13px;font-weight:700">Interlaken</text>
+        <circle cx="223" cy="331" r="6" fill="#534AB7" stroke="#fff" stroke-width="2"/><text class="stn-label" x="233" y="335" style="font-size:13px;font-weight:700">Lauterbrunnen</text>
+        <circle cx="175" cy="496" r="7" fill="#534AB7" stroke="#fff" stroke-width="2"/><text class="stn-label" x="185" y="500" style="font-size:13px;font-weight:700">策馬特</text>
+      </g>
+
+      <g class="day-view" data-show="7">
+        <line class="leg-line" x1="175" y1="496" x2="185" y2="507" stroke="#D4537E" stroke-width="4" stroke-opacity="0.9"/>
+        <line class="leg-line" x1="175" y1="496" x2="169" y2="520" stroke="#D4537E" stroke-width="4" stroke-opacity="0.9"/>
+        <circle cx="175" cy="496" r="7" fill="#D4537E" stroke="#fff" stroke-width="2"/><text class="stn-label" x="185" y="492" style="font-size:13px;font-weight:700">策馬特</text>
+        <circle cx="185" cy="507" r="7" fill="#D4537E" stroke="#fff" stroke-width="2"/><text class="stn-label" x="195" y="514" style="font-size:13px;font-weight:700">Gornergrat</text>
+        <circle cx="169" cy="520" r="7" fill="#D4537E" stroke="#fff" stroke-width="2"/><text class="stn-label" x="159" y="532" text-anchor="end" style="font-size:13px;font-weight:700">Glacier Paradise</text>
+      </g>
+
+      <g class="day-view" data-show="8">
+        <line class="leg-line" x1="175" y1="496" x2="82" y2="228" stroke="#185FA5" stroke-width="4" stroke-opacity="0.9"/>
+        <circle cx="175" cy="496" r="7" fill="#185FA5" stroke="#fff" stroke-width="2"/><text class="stn-label" x="185" y="500" style="font-size:13px;font-weight:700">策馬特</text>
+        <circle cx="82" cy="228" r="7" fill="#185FA5" stroke="#fff" stroke-width="2"/><text class="stn-label" x="92" y="232" style="font-size:13px;font-weight:700">伯恩</text>
+      </g>
+
+      <g class="day-view" data-show="9">
+        <line class="leg-line" x1="82" y1="228" x2="412" y2="104" stroke="#0F6E56" stroke-width="4" stroke-opacity="0.9"/>
+        <circle cx="82" cy="228" r="7" fill="#0F6E56" stroke="#fff" stroke-width="2"/><text class="stn-label" x="92" y="232" style="font-size:13px;font-weight:700">伯恩</text>
+        <circle cx="412" cy="104" r="7" fill="#0F6E56" stroke="#fff" stroke-width="2"/><text class="stn-label" x="402" y="118" text-anchor="end" style="font-size:13px;font-weight:700">蘇黎世</text>
+      </g>
+
+      <g class="day-view" data-show="10">
+        <line class="leg-line" x1="412" y1="104" x2="661" y2="91" stroke="#0F6E56" stroke-width="4" stroke-opacity="0.9"/>
+        <circle cx="412" cy="104" r="7" fill="#0F6E56" stroke="#fff" stroke-width="2"/><text class="stn-label" x="402" y="118" text-anchor="end" style="font-size:13px;font-weight:700">蘇黎世</text>
+        <circle cx="661" cy="91" r="7" fill="#0F6E56" stroke="#fff" stroke-width="2"/><text class="stn-label" x="651" y="95" text-anchor="end" style="font-size:13px;font-weight:700">聖加倫</text>
+      </g>
+
+      <g class="day-view" data-show="11">
+        <line class="leg-line" x1="412" y1="104" x2="419" y2="83" stroke="#888780" stroke-width="4" stroke-opacity="0.9"/>
+        <circle cx="412" cy="104" r="7" fill="#888780" stroke="#fff" stroke-width="2"/><text class="stn-label" x="402" y="118" text-anchor="end" style="font-size:13px;font-weight:700">蘇黎世</text>
+        <circle cx="419" cy="83" r="7" fill="#888780" stroke="#fff" stroke-width="2"/><text class="stn-label" x="429" y="80" style="font-size:13px;font-weight:700">機場 ✈</text>
+      </g>
+    </svg>
+  </div>
+
+  <!-- ===== 每日詳情 ===== -->
+  <div class="day-detail" data-show="all">
+    <h3>📋 全程概覽</h3>
+    <div class="stay">11 天環狀行程，蘇黎世起 → 蘇黎世返。共 17 個主要站點。</div>
+    <h4>🗓️ 每日重點</h4>
+    <ul>
+      <li><strong>Day 1（7/8）</strong>：✈️ 飛抵蘇黎世</li>
+      <li><strong>Day 2（7/9）</strong>：蘇黎世 → 琉森，舊城散步＋起司鍋</li>
+      <li><strong>Day 3（7/10）</strong>：Rigi 瑞吉山一日（船 + 齒軌）</li>
+      <li><strong>Day 4（7/11）</strong>：琉森 → Interlaken，Blausee 藍湖</li>
+      <li><strong>Day 5（7/12）</strong>：First 纜車 + 布里恩茲湖 / Iseltwald</li>
+      <li><strong>Day 6（7/13）</strong>：Lauterbrunnen 半日 → 策馬特</li>
+      <li><strong>Day 7（7/14）</strong>：⭐ Gornergrat 齒軌 + Glacier Paradise 纜車</li>
+      <li><strong>Day 8（7/15）</strong>：策馬特 → 伯恩，噴泉街 + 玫瑰園</li>
+      <li><strong>Day 9（7/16）</strong>：伯恩 → 蘇黎世，ETH + Zeughauskeller</li>
+      <li><strong>Day 10（7/17）</strong>：蘇黎世 ⇄ 聖加倫，修道院圖書館</li>
+      <li><strong>Day 11（7/18）</strong>：蘇黎世收尾 → 機場 → ✈️ 返台</li>
+    </ul>
+  </div>
+
+  <div class="day-detail" data-show="2">
+    <h3>Day 2｜7/9 週三　蘇黎世 → 琉森</h3>
+    <div class="stay">🏨 Hotel Baslertor, Luzern</div>
+
+    <h4>🚆 交通</h4>
+    <div class="transport">
+      <div class="route">Zürich HB → Luzern（IC 直達，47 分）</div>
+      <div class="time">🕒 08:01 / 09:01 / 10:01（每小時一班，一等艙）</div>
+      <div class="price">💰 STP：✓ 免費</div>
+      <a href="https://www.google.com/maps/dir/?api=1&origin=Z%C3%BCrich+HB,+Switzerland&destination=Luzern+Bahnhof,+Switzerland&travelmode=transit" target="_blank">🗺️ Google 地圖路線</a>
+    </div>
+
+    <h4>📋 行程時間軸</h4>
+    <div class="timeline-item"><span class="t">10:30</span>抵達琉森，飯店寄放行李</div>
+    <div class="timeline-item"><span class="t">10:30–12:30</span>琉森舊城區散步（彩繪建築、廣場）</div>
+    <div class="timeline-item"><span class="t">12:30–14:00</span>午餐＋河岸休息</div>
+    <div class="timeline-item"><span class="t">14:00–17:30</span>卡貝爾橋（白天版）＋湖畔散步</div>
+    <div class="timeline-item"><span class="t">18:00–20:00</span>🫕 <strong>起司鍋（必吃）</strong></div>
+    <div class="timeline-item"><span class="t">20:00–21:00</span>卡貝爾橋（夜景版）</div>
+
+    <div class="weather-plan">
+      <span class="w-label">🌦️ 備案：</span>下雨 → 老城遮棚街道＋咖啡店；橋改雨停空檔補拍
+    </div>
+  </div>
+
+  <div class="day-detail" data-show="3">
+    <h3>Day 3｜7/10 週四　⛰️ Rigi 瑞吉山一日</h3>
+    <div class="stay">🏨 Hotel Baslertor, Luzern</div>
+
+    <h4>🚆 交通</h4>
+    <div class="transport">
+      <div class="route">⛴ Luzern → Vitznau（SGV 湖船，約 82 分）</div>
+      <div class="time">🕒 08:12 / 09:12 出發（夏季）；09:12 → Vitznau 10:54</div>
+      <div class="time">📍 Luzern Bahnhofquai 碼頭 1 號</div>
+      <div class="price">💰 STP：✓ 免費（含一等艙上層甲板）</div>
+      <a href="https://www.google.com/maps/dir/?api=1&origin=Luzern+Bahnhofquai,+Switzerland&destination=Vitznau+Schiffstation,+Switzerland&travelmode=transit" target="_blank">🗺️ Google 地圖路線</a>
+    </div>
+    <div class="transport">
+      <div class="route">🚞 Vitznau → Rigi Kulm（齒軌火車，約 32 分）</div>
+      <div class="time">🕒 夏季班表（5/23–9/6）：Vitznau 09:15 → Rigi Kulm 09:47</div>
+      <div class="time">頻率每小時一班；回程建議 14:00 下山</div>
+      <div class="price">💰 STP：✓ 免費</div>
+      <a href="https://www.google.com/maps/dir/?api=1&origin=Vitznau+Bahnhof,+Switzerland&destination=Rigi+Kulm,+Switzerland&travelmode=transit" target="_blank">🗺️ Google 地圖路線</a>
+    </div>
+
+    <h4>📋 行程時間軸</h4>
+    <div class="timeline-item"><span class="t">09:00</span>搭船出發</div>
+    <div class="timeline-item"><span class="t">10:10</span>到 Vitznau 轉齒軌上山</div>
+    <div class="timeline-item"><span class="t">11:00–13:00</span>Rigi Kulm 山頂展望＋午餐</div>
+    <div class="timeline-item"><span class="t">13:00–15:00</span>下到中段（如 Rigi Kaltbad）散步/泡腳/咖啡</div>
+    <div class="timeline-item"><span class="t">15:00–17:00</span>回到琉森市區</div>
+    <div class="timeline-item"><span class="t">夕陽</span>湖邊散步</div>
+
+    <div class="weather-plan">
+      <span class="w-label">🌦️ 備案：</span>山上白牆但不下雨 → 縮短山頂停留；下雨 → 改市區＋湖畔，早點休息給後面大景
+    </div>
+  </div>
+
+  <div class="day-detail" data-show="4">
+    <h3>Day 4｜7/11 週五　🚆 Luzern → Interlaken ＋ 💙 Blausee</h3>
+    <div class="stay">🏨 Interlaken Youth Hostel</div>
+
+    <h4>🚆 交通</h4>
+    <div class="transport">
+      <div class="route">Luzern → Interlaken Ost（Luzern–Interlaken Express，約 1h55m）</div>
+      <div class="time">🕒 08:02 → 09:57（直達，景觀列車，一等艙）</div>
+      <div class="price">💰 STP：✓ 免費</div>
+      <a href="https://www.google.com/maps/dir/?api=1&origin=Luzern+Bahnhof,+Switzerland&destination=Interlaken+Ost,+Switzerland&travelmode=transit" target="_blank">🗺️ Google 地圖路線</a>
+    </div>
+    <div class="transport">
+      <div class="route">Interlaken → Blausee（火車轉公車）</div>
+      <div class="time">🕒 火車到 Frutigen 或 Kandersteg → 轉公車到 Blausee BE → 步行 350m</div>
+      <div class="price">💰 STP：✓ 火車公車免費；入場費 CHF 7 自費</div>
+      <a href="https://www.google.com/maps/dir/?api=1&origin=Interlaken+Ost,+Switzerland&destination=Blausee,+Kandergrund,+Switzerland&travelmode=transit" target="_blank">🗺️ Google 地圖路線</a>
+    </div>
+    <div class="transport">
+      <div class="route">⛰️ Harder Kulm 纜車（天氣好加碼）</div>
+      <div class="time">🕒 Harderbahn 17:10 / 17:40 / 18:10 上山，每 30 分一班；最晚下山 21:45</div>
+      <div class="price">💰 STP：CHF 22（5 折，須另購半價票）</div>
+      <a href="https://www.google.com/maps/search/?api=1&query=Harderbahn+Talstation,+Interlaken" target="_blank">🗺️ Google 地圖路線</a>
+    </div>
+
+    <h4>📋 行程時間軸</h4>
+    <div class="timeline-item"><span class="t">08:30</span>退房出發</div>
+    <div class="timeline-item"><span class="t">10:30</span>到 Interlaken Ost → 寄放行李/入住</div>
+    <div class="timeline-item"><span class="t">12:30–16:00</span>💙 <strong>Blausee 藍湖（必去）</strong>環湖拍照＋森林步道</div>
+    <div class="timeline-item"><span class="t">17:30–20:00</span>⛰️ Harder Kulm 夕陽＋景觀餐廳（天氣好加碼）</div>
+
+    <div class="weather-plan">
+      <span class="w-label">🌦️ 備案：</span>陰天 → Blausee 照去；Harder Kulm 看雲量再決定。雨天 → Blausee 仍可（反而更夢幻）；Harder Kulm 取消改早睡
+    </div>
+  </div>
+
+  <div class="day-detail" data-show="5">
+    <h3>Day 5｜7/12 週六　⛰️ First + ⛴ 布里恩茲湖 / Iseltwald</h3>
+    <div class="stay">🏨 Interlaken Youth Hostel</div>
+
+    <h4>🚆 交通</h4>
+    <div class="transport">
+      <div class="route">Interlaken Ost → Grindelwald（火車約 35 分）</div>
+      <div class="time">🕒 07:35 → 08:09，每 30 分一班</div>
+      <div class="price">💰 STP：✓ 免費</div>
+      <a href="https://www.google.com/maps/dir/?api=1&origin=Interlaken+Ost,+Switzerland&destination=Grindelwald+Bahnhof,+Switzerland&travelmode=transit" target="_blank">🗺️ Google 地圖路線</a>
+    </div>
+    <div class="transport">
+      <div class="route">🚡 Grindelwald → First 纜車（單程 25 分）</div>
+      <div class="time">🕒 操作 08:00 起，末班上山 16:30；建議 08:30 前上山避人潮</div>
+      <div class="price">💰 STP：CHF 38（5 折，須另購半價票），建議提前網購</div>
+      <a href="https://www.google.com/maps/search/?api=1&query=Firstbahn+Grindelwald+Talstation" target="_blank">🗺️ Google 地圖路線</a>
+    </div>
+    <div class="transport">
+      <div class="route">⛴ 布里恩茲湖遊船 → Iseltwald</div>
+      <div class="time">🕒 從 Interlaken Ost 出發</div>
+      <div class="price">💰 STP：✓ 免費</div>
+      <a href="https://www.google.com/maps/dir/?api=1&origin=Interlaken+Ost,+Switzerland&destination=Iseltwald,+Switzerland&travelmode=transit" target="_blank">🗺️ Google 地圖路線</a>
+    </div>
+
+    <h4>📋 行程時間軸</h4>
+    <div class="timeline-item"><span class="t">08:30–12:30</span>First：觀景平台＋步道／Cliff Walk（要刺激再加 Flyer/Glider）</div>
+    <div class="timeline-item"><span class="t">12:30–14:00</span>午餐＋回 Interlaken / 或在 Grindelwald 吃</div>
+    <div class="timeline-item"><span class="t">14:30–18:30</span>⛴ <strong>布里恩茨湖遊船＋ Iseltwald（愛的迫降）</strong></div>
+
+    <div class="weather-plan">
+      <span class="w-label">🌦️ 備案：</span>First 起霧 → 縮短，重點放湖船＋小鎮（低海拔較穩）；下雨 → 直接做湖船＋Iseltwald，First 視情況取消
+    </div>
+  </div>
+
+  <div class="day-detail" data-show="6">
+    <h3>Day 6｜7/13 週日　🗺️ Lauterbrunnen 半日 → 🚆 策馬特</h3>
+    <div class="stay">🏨 Chalet Antoine, Zermatt</div>
+
+    <h4>🚆 交通</h4>
+    <div class="transport">
+      <div class="route">Interlaken Ost → Lauterbrunnen（22 分）</div>
+      <div class="time">🕒 09:05 → 09:27；回程 12:32 → 12:54</div>
+      <div class="price">💰 STP：✓ 免費</div>
+      <a href="https://www.google.com/maps/dir/?api=1&origin=Interlaken+Ost,+Switzerland&destination=Lauterbrunnen+Bahnhof,+Switzerland&travelmode=transit" target="_blank">🗺️ Google 地圖路線</a>
+    </div>
+    <div class="transport">
+      <div class="route">Interlaken Ost → 策馬特（轉 Visp，約 2h10m）</div>
+      <div class="time">🕒 13:05 → 13:56 Visp → 15:15 Zermatt（每小時一班，Visp 轉車約 10 分）</div>
+      <div class="price">💰 STP：✓ 免費</div>
+      <a href="https://www.google.com/maps/dir/?api=1&origin=Interlaken+Ost,+Switzerland&destination=Zermatt+Bahnhof,+Switzerland&travelmode=transit" target="_blank">🗺️ Google 地圖路線</a>
+    </div>
+
+    <h4>📋 行程時間軸</h4>
+    <div class="timeline-item"><span class="t">09:00–12:30</span>Lauterbrunnen 山谷散步＋拍照（雲霧也很仙）</div>
+    <div class="timeline-item"><span class="t">13:30–17:30</span>前往策馬特 → 入住</div>
+    <div class="timeline-item"><span class="t">晚上</span>策馬特小鎮散步＋晚餐（早睡！明天大景日）</div>
+
+    <div class="weather-plan">
+      <span class="w-label">🌦️ 備案：</span>大雨 → 縮短/取消瀑布鎮，提早進策馬特休息
+    </div>
+  </div>
+
+  <div class="day-detail" data-show="7">
+    <h3>Day 7｜7/14 週一　⭐ 策馬特超重點：齒軌＋纜車</h3>
+    <div class="stay">🏨 Chalet Antoine, Zermatt</div>
+
+    <h4>🚆 交通</h4>
+    <div class="transport">
+      <div class="route">🚞 Gornergrat 齒軌火車（必坐）</div>
+      <div class="time">🕒 GGB 夏季：07:00 首車，08:00 起每 24 分一班，末班上山 19:24</div>
+      <div class="time">建議搭 07:00 首班</div>
+      <div class="price">💰 STP：CHF 66（5 折，須另購半價票）；加購 Priority Boarding CHF 7</div>
+      <a href="https://www.google.com/maps/dir/?api=1&origin=Zermatt+Bahnhof,+Switzerland&destination=Gornergrat,+Zermatt,+Switzerland&travelmode=transit" target="_blank">🗺️ Google 地圖路線</a>
+    </div>
+    <div class="transport">
+      <div class="route">🚠 Matterhorn Glacier Paradise 纜車（必坐）</div>
+      <div class="time">🕒 06:30 首班 – 17:30 末班下山（7月）</div>
+      <div class="time">⚠️ 務必 08:30 前入場避 60–90 分排隊</div>
+      <div class="price">💰 STP：CHF 103.5（5 折）；須出示實體 STP 現場購票</div>
+      <a href="https://www.google.com/maps/dir/?api=1&origin=Zermatt+Bahnhof,+Switzerland&destination=Matterhorn+Glacier+Paradise,+Switzerland&travelmode=transit" target="_blank">🗺️ Google 地圖路線</a>
+    </div>
+
+    <h4>📋 方案 A（早上雲好）：先齒軌再纜車</h4>
+    <div class="timeline-item"><span class="t">05:30–06:30</span>🌅 馬特洪峰日出（鎮上河邊/教堂周邊）</div>
+    <div class="timeline-item"><span class="t">07:30–11:30</span>🚞 Gornergrat 齒軌＋觀景台</div>
+    <div class="timeline-item"><span class="t">11:30–13:00</span>午餐/休息</div>
+    <div class="timeline-item"><span class="t">13:00–16:30</span>🚠 Glacier Paradise 纜車＋冰宮/展望台</div>
+    <div class="timeline-item"><span class="t">17:00–19:30</span>🥾 Stellisee 健行追倒影（看天氣）</div>
+
+    <h4>📋 方案 B（下午雲好）：先纜車再齒軌</h4>
+    <div class="timeline-item">把上面「🚠纜車」與「🚞齒軌」互換即可</div>
+
+    <div class="weather-plan">
+      <span class="w-label">🌦️ 備案：</span>風大/雷雨 → 纜車可能停駛，改鎮上＋等雲窗。白牆 → 優先做容易出現雲上視野的 Gornergrat
+    </div>
+  </div>
+
+  <div class="day-detail" data-show="8">
+    <h3>Day 8｜7/15 週二　🚆 策馬特 → 伯恩</h3>
+    <div class="stay">🏨 Hotel City am Bahnhof, Bern</div>
+
+    <h4>🚆 交通</h4>
+    <div class="transport">
+      <div class="route">Zermatt → Bern（轉車，約 2.5 小時）</div>
+      <div class="time">🕒 09:05 → 09:55 Visp → 11:39 Bern；或 10:05 → 12:39 Bern（每小時一班）</div>
+      <div class="price">💰 STP：✓ 免費</div>
+      <a href="https://www.google.com/maps/dir/?api=1&origin=Zermatt+Bahnhof,+Switzerland&destination=Bern+Bahnhof,+Switzerland&travelmode=transit" target="_blank">🗺️ Google 地圖路線</a>
+    </div>
+
+    <h4>📋 行程時間軸</h4>
+    <div class="timeline-item"><span class="t">下午</span>伯恩老城：Kramgasse / Marktgasse / 時鐘塔周邊</div>
+    <div class="timeline-item"><span class="t">⛲</span><strong>整條噴泉街（必走）</strong>沿老城主幹走會一直遇到噴泉（可帶水壺裝水）</div>
+    <div class="timeline-item"><span class="t">18:00–20:30</span>🌹 <strong>Rosengarten 玫瑰園</strong>夕景＋晚餐</div>
+    <div class="timeline-item"><span class="t">推薦餐廳</span>Rosengarten 餐廳 / Kornhauskeller / El Mexicano（三選一）</div>
+
+    <div class="weather-plan">
+      <span class="w-label">🌦️ 備案：</span>下雨 → 伯恩拱廊超多，雨天也好逛；玫瑰園等雨停空檔快速上去看景
+    </div>
+  </div>
+
+  <div class="day-detail" data-show="9">
+    <h3>Day 9｜7/16 週三　🚆 伯恩 → 蘇黎世</h3>
+    <div class="stay">🏨 Central Plaza, Zürich</div>
+
+    <h4>🚆 交通</h4>
+    <div class="transport">
+      <div class="route">Bern → Zürich HB（IC 直達，57 分）</div>
+      <div class="time">🕒 10:01 → 10:58（每小時一班，一等艙）</div>
+      <div class="price">💰 STP：✓ 免費</div>
+      <a href="https://www.google.com/maps/dir/?api=1&origin=Bern+Bahnhof,+Switzerland&destination=Z%C3%BCrich+HB,+Switzerland&travelmode=transit" target="_blank">🗺️ Google 地圖路線</a>
+    </div>
+
+    <h4>📋 行程時間軸</h4>
+    <div class="timeline-item"><span class="t">14:30–17:30</span>🏛️ <strong>ETH Zürich</strong>＋Polyterrasse 市景</div>
+    <div class="timeline-item"><span class="t">18:30–20:30</span>🍽️ <strong>Zeughauskeller（必吃）</strong></div>
+    <div class="timeline-item"><span class="t">20:30–21:30</span>老城/河畔散步</div>
+
+    <div class="weather-plan">
+      <span class="w-label">🌦️ 備案：</span>下雨 → ETH＋市區購物照走，不受影響。Central Plaza 離車站超近，移動很省力
+    </div>
+  </div>
+
+  <div class="day-detail" data-show="10">
+    <h3>Day 10｜7/17 週四　📚 蘇黎世 ⇄ 聖加倫</h3>
+    <div class="stay">🏨 Central Plaza, Zürich</div>
+
+    <h4>🚆 交通</h4>
+    <div class="transport">
+      <div class="route">Zürich HB → St. Gallen（IC 直達，約 1 小時）</div>
+      <div class="time">🕒 09:02 → 10:00；回程 16:00 → 17:00（每小時一班）</div>
+      <div class="price">💰 STP：✓ 火車免費；Abbey Library 入場費 CHF 15 自費</div>
+      <a href="https://www.google.com/maps/dir/?api=1&origin=Z%C3%BCrich+HB,+Switzerland&destination=St.+Gallen+Bahnhof,+Switzerland&travelmode=transit" target="_blank">🗺️ Google 地圖路線</a>
+    </div>
+
+    <h4>📋 行程時間軸</h4>
+    <div class="timeline-item"><span class="t">10:00–12:30</span>📚 <strong>修道院區＋ Abbey Library 圖書館（必排）</strong></div>
+    <div class="timeline-item"><span class="t">12:30–14:00</span>午餐（可吃 St. Galler Bratwurst）</div>
+    <div class="timeline-item"><span class="t">14:00–16:30</span>Drei Weieren（三池）散步看全城（天氣好）</div>
+    <div class="timeline-item"><span class="t">17:00–19:00</span>回蘇黎世晚餐自由</div>
+
+    <div class="weather-plan">
+      <span class="w-label">🌦️ 備案：</span>下雨 → 圖書館＋修道院區本身就很強，下午取消三池提早回蘇黎世。記得提前在 stiftsbibliothek.ch 預約
+    </div>
+  </div>
+
+  <div class="day-detail" data-show="11">
+    <h3>Day 11｜7/18 週五　🛍️ 蘇黎世收尾 ✈️ 返台</h3>
+    <div class="stay">晚班機返台</div>
+
+    <h4>🚆 交通</h4>
+    <div class="transport">
+      <div class="route">Zürich HB → ZRH 機場（S-Bahn S16，約 10–15 分）</div>
+      <div class="time">🕒 每 5–10 分一班</div>
+      <div class="price">💰 STP：✓ 免費</div>
+      <a href="https://www.google.com/maps/dir/?api=1&origin=Z%C3%BCrich+HB,+Switzerland&destination=Z%C3%BCrich+Flughafen,+Switzerland&travelmode=transit" target="_blank">🗺️ Google 地圖路線</a>
+    </div>
+
+    <h4>📋 行程時間軸</h4>
+    <div class="timeline-item"><span class="t">上午</span>Bahnhofstrasse 採買＋伴手禮</div>
+    <div class="timeline-item"><span class="t">中午</span>老城午餐＋河邊補拍</div>
+    <div class="timeline-item"><span class="t">下午</span>回飯店整理行李／休息</div>
+    <div class="timeline-item"><span class="t">傍晚</span>Zürich HB → ZRH 機場</div>
+    <div class="timeline-item"><span class="t">晚上</span>✈️ 班機起飛（建議起飛前 2.5–3 小時到機場）</div>
+
+    <div class="weather-plan">
+      <span class="w-label">💡 提醒：</span>退稅在機場辦理；7 月旺季安檢排隊長
+    </div>
+  </div>
+</section>
+
+<!-- ===== 預算總覽 ===== -->
+<section>
+  <div class="sec-title">💰 預算總覽（STP 一等艙方案）</div>
+
+  <div class="cost-list">
+    <div class="cost-row free"><span class="item">Day 2 蘇黎世 → 琉森</span><span class="price">免費</span></div>
+    <div class="cost-row free"><span class="item">Day 3 琉森 → Vitznau 船</span><span class="price">免費</span></div>
+    <div class="cost-row free"><span class="item">Day 3 Rigi 齒軌來回</span><span class="price">免費</span></div>
+    <div class="cost-row free"><span class="item">Day 4 琉森 → Interlaken</span><span class="price">免費</span></div>
+    <div class="cost-row self"><span class="item">Day 4 Blausee 入場費</span><span class="price">CHF 12</span></div>
+    <div class="cost-row discount"><span class="item">Day 4 Harder Kulm（5 折）</span><span class="price">CHF 22</span></div>
+    <div class="cost-row free"><span class="item">Day 5 Interlaken → Grindelwald</span><span class="price">免費</span></div>
+    <div class="cost-row discount"><span class="item">Day 5 First 纜車（5 折）</span><span class="price">CHF 38</span></div>
+    <div class="cost-row free"><span class="item">Day 5 布里恩茲湖船</span><span class="price">免費</span></div>
+    <div class="cost-row free"><span class="item">Day 6 → Lauterbrunnen + 策馬特</span><span class="price">免費</span></div>
+    <div class="cost-row discount"><span class="item">Day 7 Gornergrat（5 折）</span><span class="price">CHF 66</span></div>
+    <div class="cost-row discount"><span class="item">Day 7 Glacier Paradise（5 折）</span><span class="price">CHF 103.5</span></div>
+    <div class="cost-row free"><span class="item">Day 8 策馬特 → 伯恩</span><span class="price">免費</span></div>
+    <div class="cost-row free"><span class="item">Day 9 伯恩 → 蘇黎世</span><span class="price">免費</span></div>
+    <div class="cost-row free"><span class="item">Day 10 蘇黎世 ⇄ 聖加倫</span><span class="price">免費</span></div>
+    <div class="cost-row self"><span class="item">Day 10 Abbey Library</span><span class="price">CHF 15</span></div>
+    <div class="cost-row free"><span class="item">Day 11 → 機場</span><span class="price">免費</span></div>
+  </div>
+
+  <div class="cost-row" style="margin-top:12px;padding:9px 16px;background:#1a1f28;border-radius:8px;">
+    <span class="item">景點自費小計</span>
+    <span class="price">CHF 256.5</span>
+  </div>
+  <div class="cost-row" style="padding:9px 16px;background:#1a1f28;border-radius:8px;margin-top:4px;">
+    <span class="item">STP 15 天通票（一等艙）</span>
+    <span class="price">CHF 779</span>
+  </div>
+
+  <div class="cost-total">
+    <span class="lbl">合計（CHF）</span>
+    <span class="val">1,035.5</span>
+  </div>
+  <p style="text-align:center;font-size:12px;color:#8a96a8;margin-top:8px;">
+    換算台幣約 NT$41,420（匯率約 1 CHF = 40 TWD）
+  </p>
+</section>
+
+<!-- ===== Google Maps 連結清單 ===== -->
+<section>
+  <div class="sec-title">🔗 Google Maps 路線連結（共 14 條）</div>
+
+  <div class="day-group">
+    <div class="day-label">Day 2 ｜ 蘇黎世 → 琉森</div>
+    <a class="maplink" href="https://www.google.com/maps/dir/?api=1&origin=Z%C3%BCrich+HB,+Switzerland&destination=Luzern+Bahnhof,+Switzerland&travelmode=transit" target="_blank">
+      <div class="ico">🚆</div><div class="txt"><div class="t1">Zürich HB → Luzern</div><div class="t2">IC 火車約 47 分</div></div><div class="arr">›</div>
+    </a>
+  </div>
+
+  <div class="day-group">
+    <div class="day-label">Day 3 ｜ 琉森 → Rigi 瑞吉山</div>
+    <a class="maplink" href="https://www.google.com/maps/dir/?api=1&origin=Luzern+Bahnhofquai,+Switzerland&destination=Vitznau+Schiffstation,+Switzerland&travelmode=transit" target="_blank">
+      <div class="ico">⛴</div><div class="txt"><div class="t1">Luzern → Vitznau</div><div class="t2">SGV 湖船約 82 分</div></div><div class="arr">›</div>
+    </a>
+    <a class="maplink" href="https://www.google.com/maps/dir/?api=1&origin=Vitznau+Bahnhof,+Switzerland&destination=Rigi+Kulm,+Switzerland&travelmode=transit" target="_blank">
+      <div class="ico">🚞</div><div class="txt"><div class="t1">Vitznau → Rigi Kulm</div><div class="t2">齒軌火車約 32 分</div></div><div class="arr">›</div>
+    </a>
+  </div>
+
+  <div class="day-group">
+    <div class="day-label">Day 4 ｜ 琉森 → Interlaken ＋ Blausee</div>
+    <a class="maplink" href="https://www.google.com/maps/dir/?api=1&origin=Luzern+Bahnhof,+Switzerland&destination=Interlaken+Ost,+Switzerland&travelmode=transit" target="_blank">
+      <div class="ico">🚆</div><div class="txt"><div class="t1">Luzern → Interlaken Ost</div><div class="t2">景觀列車約 1h55m</div></div><div class="arr">›</div>
+    </a>
+    <a class="maplink" href="https://www.google.com/maps/dir/?api=1&origin=Interlaken+Ost,+Switzerland&destination=Blausee,+Kandergrund,+Switzerland&travelmode=transit" target="_blank">
+      <div class="ico">💙</div><div class="txt"><div class="t1">Interlaken → Blausee 藍湖</div><div class="t2">火車轉公車</div></div><div class="arr">›</div>
+    </a>
+    <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Harderbahn+Talstation,+Interlaken" target="_blank">
+      <div class="ico">⛰️</div><div class="txt"><div class="t1">Harder Kulm 纜車站</div><div class="t2">夕陽景觀（天氣好加碼）</div></div><div class="arr">›</div>
+    </a>
+  </div>
+
+  <div class="day-group">
+    <div class="day-label">Day 5 ｜ First 纜車 ＋ 布里恩茲湖</div>
+    <a class="maplink" href="https://www.google.com/maps/dir/?api=1&origin=Interlaken+Ost,+Switzerland&destination=Grindelwald+Bahnhof,+Switzerland&travelmode=transit" target="_blank">
+      <div class="ico">🚆</div><div class="txt"><div class="t1">Interlaken Ost → Grindelwald</div><div class="t2">火車約 35 分</div></div><div class="arr">›</div>
+    </a>
+    <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Firstbahn+Grindelwald+Talstation" target="_blank">
+      <div class="ico">🚡</div><div class="txt"><div class="t1">Grindelwald First 纜車站</div><div class="t2">單程約 25 分</div></div><div class="arr">›</div>
+    </a>
+    <a class="maplink" href="https://www.google.com/maps/dir/?api=1&origin=Interlaken+Ost,+Switzerland&destination=Iseltwald,+Switzerland&travelmode=transit" target="_blank">
+      <div class="ico">⛴</div><div class="txt"><div class="t1">Interlaken → Iseltwald</div><div class="t2">布里恩茲湖遊船</div></div><div class="arr">›</div>
+    </a>
+  </div>
+
+  <div class="day-group">
+    <div class="day-label">Day 6 ｜ Lauterbrunnen → 策馬特</div>
+    <a class="maplink" href="https://www.google.com/maps/dir/?api=1&origin=Interlaken+Ost,+Switzerland&destination=Lauterbrunnen+Bahnhof,+Switzerland&travelmode=transit" target="_blank">
+      <div class="ico">🚆</div><div class="txt"><div class="t1">Interlaken Ost → Lauterbrunnen</div><div class="t2">火車約 22 分</div></div><div class="arr">›</div>
+    </a>
+    <a class="maplink" href="https://www.google.com/maps/dir/?api=1&origin=Interlaken+Ost,+Switzerland&destination=Zermatt+Bahnhof,+Switzerland&travelmode=transit" target="_blank">
+      <div class="ico">🚆</div><div class="txt"><div class="t1">Interlaken Ost → Zermatt</div><div class="t2">轉 Visp 約 2h10m</div></div><div class="arr">›</div>
+    </a>
+  </div>
+
+  <div class="day-group">
+    <div class="day-label">Day 7 ｜ 策馬特登山日</div>
+    <a class="maplink" href="https://www.google.com/maps/dir/?api=1&origin=Zermatt+Bahnhof,+Switzerland&destination=Gornergrat,+Zermatt,+Switzerland&travelmode=transit" target="_blank">
+      <div class="ico">🚞</div><div class="txt"><div class="t1">Zermatt → Gornergrat</div><div class="t2">齒軌火車約 33 分</div></div><div class="arr">›</div>
+    </a>
+    <a class="maplink" href="https://www.google.com/maps/dir/?api=1&origin=Zermatt+Bahnhof,+Switzerland&destination=Matterhorn+Glacier+Paradise,+Switzerland&travelmode=transit" target="_blank">
+      <div class="ico">🚠</div><div class="txt"><div class="t1">Zermatt → Glacier Paradise</div><div class="t2">纜車 3883m 歐洲最高站</div></div><div class="arr">›</div>
+    </a>
+  </div>
+
+  <div class="day-group">
+    <div class="day-label">Day 8–11 ｜ 策馬特 → 伯恩 → 蘇黎世 → 機場</div>
+    <a class="maplink" href="https://www.google.com/maps/dir/?api=1&origin=Zermatt+Bahnhof,+Switzerland&destination=Bern+Bahnhof,+Switzerland&travelmode=transit" target="_blank">
+      <div class="ico">🚆</div><div class="txt"><div class="t1">Zermatt → Bern</div><div class="t2">轉 Visp 約 2.5 小時</div></div><div class="arr">›</div>
+    </a>
+    <a class="maplink" href="https://www.google.com/maps/dir/?api=1&origin=Bern+Bahnhof,+Switzerland&destination=Z%C3%BCrich+HB,+Switzerland&travelmode=transit" target="_blank">
+      <div class="ico">🚆</div><div class="txt"><div class="t1">Bern → Zürich HB</div><div class="t2">IC 直達約 57 分</div></div><div class="arr">›</div>
+    </a>
+    <a class="maplink" href="https://www.google.com/maps/dir/?api=1&origin=Z%C3%BCrich+HB,+Switzerland&destination=St.+Gallen+Bahnhof,+Switzerland&travelmode=transit" target="_blank">
+      <div class="ico">🚆</div><div class="txt"><div class="t1">Zürich HB → St. Gallen</div><div class="t2">IC 直達約 1 小時</div></div><div class="arr">›</div>
+    </a>
+    <a class="maplink" href="https://www.google.com/maps/dir/?api=1&origin=Z%C3%BCrich+HB,+Switzerland&destination=Z%C3%BCrich+Flughafen,+Switzerland&travelmode=transit" target="_blank">
+      <div class="ico">✈️</div><div class="txt"><div class="t1">Zürich HB → 蘇黎世機場</div><div class="t2">S-Bahn 約 10 分</div></div><div class="arr">›</div>
+    </a>
+  </div>
+</section>
+
+<footer>
+  ✅ 純 HTML+CSS，無 JavaScript，完全離線運作<br>
+  班次與票價：SBB、Rigi Bahnen、Gornergrat Bahn、Zermatt Bergbahnen、SGV 官方網站（2026 夏季）<br>
+  ※ Google Maps 連結需網路，會在地圖 app 開啟即時班次
+</footer>
+
+</div>
+</body>
+</html>
